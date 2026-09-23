@@ -1,22 +1,8 @@
 import type { z as ZodNamespace } from 'zod';
-import type { PageConfigSchema } from './schema/page';
-import type {
-  FontsSchema,
-  GithubSchema,
-  IconsSchema,
-  NavigationItemSchema,
-  ProfileSchema,
-  RssSchema,
-  SecuritySchema,
-  SocialItemSchema,
-  ThemeSchema,
-} from './schema/shared';
-import type { SiteConfigSchema } from './schema/site';
-
+import { z } from 'zod';
 import { createLogger } from '../logging/logger.ts';
-
-const { pageConfigSchema } = require('./schema/page.ts') as { pageConfigSchema: PageConfigSchema };
-const {
+import { pageConfigSchema } from './schema/page.ts';
+import {
   fontsSchema,
   githubSchema,
   iconsSchema,
@@ -26,18 +12,9 @@ const {
   securitySchema,
   socialItemSchema,
   themeSchema,
-} = require('./schema/shared.ts') as {
-  fontsSchema: FontsSchema;
-  githubSchema: GithubSchema;
-  iconsSchema: IconsSchema;
-  navigationItemSchema: NavigationItemSchema;
-  profileSchema: ProfileSchema;
-  rssSchema: RssSchema;
-  securitySchema: SecuritySchema;
-  socialItemSchema: SocialItemSchema;
-  themeSchema: ThemeSchema;
-};
-const { siteConfigSchema } = require('./schema/site.ts') as { siteConfigSchema: SiteConfigSchema };
+} from './schema/shared.ts';
+import { siteConfigSchema } from './schema/site.ts';
+import { getPageIdIssue, normalizePageId } from './page-id.ts';
 
 type AnyRecord = Record<string, unknown>;
 type ValidationIssue = {
@@ -47,6 +24,8 @@ type ValidationIssue = {
 type ZodIssueLike = {
   path: PropertyKey[];
   message: string;
+  code?: string;
+  keys?: string[];
 };
 type SchemaLike = {
   safeParse: (
@@ -54,12 +33,20 @@ type SchemaLike = {
   ) => { success: true } | { success: false; error: { issues: ZodIssueLike[] } };
 };
 
+// loadModularConfig 仅将 fonts/profile/social/icons/navigation 提升到顶层并在顶层单独校验；
+// theme/security/rss/github 保留在 config.site 内，仅由 siteConfigSchema 校验，不能过滤。
+// 此处忽略 site 内嵌的已提升子字段 issue，避免同一对象被 siteConfigSchema 与顶层子 schema 重复校验。
+const SITE_SUB_SCHEMA_PREFIXES = [
+  'site.navigation',
+  'site.fonts',
+  'site.profile',
+  'site.social',
+  'site.icons',
+];
+
 const TOP_LEVEL_NON_PAGE_KEYS = new Set([
   '_meta',
   'categories',
-  'configJSON',
-  'extensionConfig',
-  'extensionConfigUrl',
   'fonts',
   'github',
   'homePageId',
@@ -68,16 +55,30 @@ const TOP_LEVEL_NON_PAGE_KEYS = new Set([
   'navigationData',
   'pageRegistry',
   'profile',
+  'runtimeConfig',
+  'runtimeConfigJson',
   'rss',
+  'security',
   'site',
   'social',
   'socialLinks',
   'theme',
-  'security',
 ]);
 
 function isRecord(value: unknown): value is AnyRecord {
   return Boolean(value && typeof value === 'object' && !Array.isArray(value));
+}
+
+function isSiteSubSchemaIssue(issue: ValidationIssue, config: AnyRecord): boolean {
+  const prefix = SITE_SUB_SCHEMA_PREFIXES.find(
+    (p) => issue.path === p || issue.path.startsWith(`${p}.`) || issue.path.startsWith(`${p}[`)
+  );
+  if (!prefix) return false;
+  // 仅当该子字段确实被 loadModularConfig 提升到顶层（与 site 侧同一引用）时才过滤 site 侧重复 issue；
+  // falsy 子配置（navigation: null 等）未被提升时，site 侧校验错误必须保留，避免静默吞错
+  const field = prefix.slice('site.'.length);
+  const site = isRecord(config.site) ? config.site : {};
+  return config[field] === site[field];
 }
 
 function appendPath(basePath: string, segments: PropertyKey[]): string {
@@ -91,7 +92,12 @@ function appendPath(basePath: string, segments: PropertyKey[]): string {
   }, basePath);
 }
 
-function normalizeSchemaMessage(message: string): string {
+function normalizeSchemaMessage(issue: ZodIssueLike, unknownKey?: string): string {
+  const message = issue.message;
+  if (unknownKey) {
+    return `不支持的字段：${unknownKey}`;
+  }
+
   if (message.startsWith('Invalid input: expected object')) return '期望为对象';
   if (message.startsWith('Invalid input: expected array')) return '期望为数组';
   if (message.startsWith('Invalid input: expected string')) return '期望为字符串';
@@ -110,15 +116,75 @@ function collectSchemaIssues(
   if (result.success) return;
 
   result.error.issues.forEach((issue: ZodIssueLike) => {
+    if (issue.code === 'unrecognized_keys' && Array.isArray(issue.keys)) {
+      issue.keys.forEach((key) => {
+        issues.push({
+          path: appendPath(basePath, [...issue.path, key]),
+          message: normalizeSchemaMessage(issue, key),
+        });
+      });
+      return;
+    }
+
     issues.push({
       path: appendPath(basePath, issue.path),
-      message: normalizeSchemaMessage(issue.message),
+      message: normalizeSchemaMessage(issue),
     });
   });
 }
 
 function getPageValidationEntries(config: AnyRecord): [string, unknown][] {
-  return Object.entries(config).filter(([key]) => !TOP_LEVEL_NON_PAGE_KEYS.has(key));
+  const pages = isRecord(config.pages)
+    ? config.pages
+    : Object.fromEntries(
+        Object.entries(config).filter(([key]) => !TOP_LEVEL_NON_PAGE_KEYS.has(key))
+      );
+  return Object.entries(pages);
+}
+
+function collectNavigationIdIssues(config: AnyRecord, issues: ValidationIssue[]): void {
+  if (!Array.isArray(config.navigation)) return;
+
+  const seen = new Map<string, number>();
+  config.navigation.forEach((item, index) => {
+    const record = isRecord(item) ? item : {};
+    const id = normalizePageId(record.id);
+    const issue = getPageIdIssue(record.id);
+    if (issue) {
+      issues.push({
+        path: `navigation[${index}].id`,
+        message: `${issue}；当前值：${id || '<empty>'}；修复示例：id: common`,
+      });
+      return;
+    }
+
+    const firstIndex = seen.get(id);
+    if (firstIndex !== undefined) {
+      issues.push({
+        path: `navigation[${index}].id`,
+        message: `页面 id 重复：${id}；首次出现于 navigation[${firstIndex}]`,
+      });
+      return;
+    }
+    seen.set(id, index);
+  });
+}
+
+function collectPageFileIdIssues(config: AnyRecord, issues: ValidationIssue[]): void {
+  const pages = isRecord(config.pages)
+    ? config.pages
+    : Object.fromEntries(
+        Object.entries(config).filter(([key]) => !TOP_LEVEL_NON_PAGE_KEYS.has(key))
+      );
+  Object.keys(pages).forEach((id) => {
+    const issue = getPageIdIssue(id);
+    if (issue) {
+      issues.push({
+        path: `pages.${id}`,
+        message: `${issue}；请将文件改名为 pages/<id>.yml`,
+      });
+    }
+  });
 }
 
 export function getConfigValidationErrors(config: unknown): ValidationIssue[] {
@@ -128,13 +194,22 @@ export function getConfigValidationErrors(config: unknown): ValidationIssue[] {
     return [{ path: '$', message: '配置必须是对象' }];
   }
 
-  collectSchemaIssues(issues, siteConfigSchema, config.site, 'site');
+  // site.yml 的子配置已提升到顶层并单独校验，此处仅校验 site 纯字段，
+  // 过滤 site 内嵌子字段的重复 issue（同一对象引用，避免错误信息重复与路径分叉）
+  const siteIssues: ValidationIssue[] = [];
+  collectSchemaIssues(siteIssues, siteConfigSchema, config.site, 'site');
+  siteIssues
+    .filter((issue) => !isSiteSubSchemaIssue(issue, config))
+    .forEach((issue) => issues.push(issue));
+
   collectSchemaIssues(
     issues,
     zArray(navigationItemSchema, 'navigation 必须是数组'),
     config.navigation,
     'navigation'
   );
+  collectNavigationIdIssues(config, issues);
+  collectPageFileIdIssues(config, issues);
 
   if (config.fonts !== undefined) collectSchemaIssues(issues, fontsSchema, config.fonts, 'fonts');
   if (config.profile !== undefined)
@@ -163,7 +238,6 @@ export function getConfigValidationErrors(config: unknown): ValidationIssue[] {
 }
 
 function zArray<T extends ZodNamespace.ZodTypeAny>(schema: T, message: string) {
-  const { z } = require('zod') as typeof import('zod');
   return z.array(schema, { error: message });
 }
 

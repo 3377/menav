@@ -4,7 +4,8 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-const { preparePageData } = require('../src/lib/view-data/page-data.ts');
+const { getConfigValidationErrors } = require('../src/lib/config/index.ts');
+const { prepareTestPageData, prepareTestSiteRenderData } = require('./helpers/site-model.ts');
 
 function withRepoRoot(fn) {
   const originalCwd = process.cwd();
@@ -68,8 +69,8 @@ test('friends/articles：应保留分类展示数据结构', () => {
       },
     };
 
-    const friends = preparePageData('friends', config);
-    const articles = preparePageData('articles', config);
+    const friends = prepareTestPageData('friends', config);
+    const articles = prepareTestPageData('articles', config);
 
     assert.equal(friends.templateName, 'page');
     assert.equal(friends.data.categories[0].name, '技术博主');
@@ -81,49 +82,23 @@ test('friends/articles：应保留分类展示数据结构', () => {
   });
 });
 
-test('friends/articles：页面配置使用顶层 sites 时应自动映射为分类容器', () => {
-  withRepoRoot(() => {
-    const config = {
-      site: { title: 'Test Site', description: '', author: '', favicon: '', logo_text: 'Test' },
-      profile: { title: 'PROFILE_TITLE', subtitle: 'PROFILE_SUBTITLE' },
-      social: [],
-      navigation: [
-        { id: 'home', name: '首页', icon: 'fas fa-home' },
-        { id: 'friends', name: '朋友', icon: 'fas fa-users' },
-        { id: 'articles', name: '文章', icon: 'fas fa-book' },
-      ],
-      home: { title: 'HOME', subtitle: 'HOME_SUB', template: 'page', categories: [] },
+test('页面顶层 sites：应作为无效配置提示改用 categories[].sites', () => {
+  const issues = getConfigValidationErrors({
+    site: {},
+    navigation: [{ id: 'friends', name: '朋友' }],
+    pages: {
       friends: {
         title: '友情链接',
-        subtitle: '朋友们',
         template: 'page',
-        sites: [
-          { name: 'Example', url: 'https://example.com', icon: 'fas fa-link', description: 'desc' },
-        ],
+        sites: [{ name: 'Example', url: 'https://example.com' }],
       },
-      articles: {
-        title: '文章',
-        subtitle: '文章入口',
-        template: 'articles',
-        sites: [
-          {
-            name: 'Article A',
-            url: 'https://example.com/a',
-            icon: 'fas fa-link',
-            description: 'summary',
-          },
-        ],
-      },
-    };
-
-    const friends = preparePageData('friends', config).data;
-    const articles = preparePageData('articles', config).data;
-
-    assert.equal(friends.categories[0].name, '全部友链');
-    assert.equal(friends.categories[0].sites[0].name, 'Example');
-    assert.equal(articles.categories[0].name, '全部来源');
-    assert.equal(articles.categories[0].sites[0].name, 'Article A');
+    },
   });
+
+  assert.deepEqual(
+    issues.map((issue) => `${issue.path}: ${issue.message}`),
+    ['pages.friends.sites: 页面顶层 sites 已不支持，请改为 categories[].sites']
+  );
 });
 
 test('缺少 friends 页面配置时：仍应准备页面数据（标题回退为导航名称）', () => {
@@ -139,7 +114,7 @@ test('缺少 friends 页面配置时：仍应准备页面数据（标题回退�
       home: { title: 'HOME', subtitle: 'HOME_SUB', template: 'page', categories: [] },
     };
 
-    const page = preparePageData('friends', config);
+    const page = prepareTestPageData('friends', config);
 
     assert.equal(page.templateName, 'page');
     assert.equal(page.data.title, '朋友');
@@ -161,7 +136,7 @@ test('bookmarks：标题区应准备内容更新时间元数据', () => {
       bookmarks: { title: '书签', subtitle: '书签页', template: 'bookmarks', categories: [] },
     };
 
-    const page = preparePageData('bookmarks', config).data;
+    const page = prepareTestPageData('bookmarks', config).data;
 
     assert.ok(page.pageMeta, '应包含 pageMeta');
     assert.match(page.pageMeta.updatedAt, /^\d{4}-\d{2}-\d{2}/);
@@ -197,7 +172,7 @@ test('projects：应准备代码仓库风格卡片数据', () => {
       },
     };
 
-    const page = preparePageData('projects', config);
+    const page = prepareTestPageData('projects', config);
 
     assert.equal(page.templateName, 'projects');
     assert.equal(page.data.siteCardStyle, 'repo');
@@ -267,7 +242,7 @@ test('articles Phase 2：存在 RSS 缓存时准备文章条目与扩展影子�
         },
       };
 
-      const page = preparePageData('articles', config).data;
+      const page = prepareTestPageData('articles', config).data;
 
       assert.equal(page.articlesItems[0].name, 'Article A');
       assert.equal(page.articlesItems[0].source, 'Example Blog');
@@ -286,5 +261,56 @@ test('articles Phase 2：存在 RSS 缓存时准备文章条目与扩展影子�
         }
       }
     }
+  });
+});
+
+test('render context：站点渲染数据应只暴露组件需要的最小全局上下文', () => {
+  withRepoRoot(() => {
+    const config = {
+      site: {
+        title: 'Test Site',
+        description: '',
+        author: '',
+        favicon: '',
+        logo_text: 'Test',
+        security: { allowedSchemes: ['https:', 'mailto'] },
+      },
+      icons: { mode: 'manual', region: 'cn' },
+      profile: { title: 'PROFILE_TITLE', subtitle: 'PROFILE_SUBTITLE' },
+      social: [],
+      navigation: [{ id: 'home', name: '首页', icon: 'fas fa-home' }],
+      home: { title: 'HOME', subtitle: 'HOME_SUB', template: 'page', categories: [] },
+    };
+
+    const renderData = prepareTestSiteRenderData(config);
+
+    assert.deepEqual(renderData.renderContext, {
+      icons: { mode: 'manual', region: 'cn' },
+      allowedSchemes: ['https', 'mailto'],
+    });
+  });
+});
+
+test('search-results：页面 view data 不应携带完整站点配置', () => {
+  withRepoRoot(() => {
+    const config = {
+      site: { title: 'Test Site', description: '', author: '', favicon: '', logo_text: 'Test' },
+      icons: { mode: 'favicon', region: 'com' },
+      profile: { title: 'PROFILE_TITLE', subtitle: 'PROFILE_SUBTITLE' },
+      social: [{ name: 'GitHub', url: 'https://github.com', icon: 'fab fa-github' }],
+      navigation: [{ id: 'home', name: '首页', icon: 'fas fa-home' }],
+      home: { title: 'HOME', subtitle: 'HOME_SUB', template: 'page', categories: [] },
+    };
+
+    const renderData = prepareTestSiteRenderData(config);
+    const searchPage = renderData.pages.find((page) => page.id === 'search-results');
+
+    assert.ok(searchPage, '应包含搜索结果页');
+    assert.equal(searchPage.data.site, undefined);
+    assert.equal(searchPage.data.icons, undefined);
+    assert.equal(searchPage.data.social, undefined);
+    assert.equal(searchPage.data.home, undefined);
+    assert.deepEqual(searchPage.data.categories, []);
+    assert.ok(Array.isArray(searchPage.data.navigation), '搜索结果页仍需导航数据生成分区');
   });
 });

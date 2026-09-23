@@ -1,18 +1,9 @@
 import type { CategoryItem } from '../../types/page';
-import { createRequire } from 'node:module';
-
-const require = createRequire(import.meta.url);
-
-const fs = require('node:fs') as typeof import('node:fs');
-const path = require('node:path') as typeof import('node:path');
-
-const { createLogger } = require(
-  path.join(process.cwd(), 'src', 'lib', 'logging', 'logger.ts')
-) as {
-  createLogger: (scope: string) => {
-    warn: (message: string, meta?: Record<string, unknown>) => void;
-  };
-};
+import type { RepoMeta } from '../../types/card';
+import fs from 'node:fs';
+import path from 'node:path';
+import { sanitizeContributionsHtml } from '../github/contributions.ts';
+import { createLogger } from '../logging/logger.ts';
 
 type RenderConfigLike = {
   site?: {
@@ -52,13 +43,6 @@ type ProjectsHeatmapCache = {
     generatedAt: unknown;
     sourceUrl: unknown;
   };
-};
-
-type RepoMeta = {
-  language: string;
-  languageColor: string;
-  stars: number | null;
-  forks: number | null;
 };
 
 type ProjectsRepoCache = {
@@ -116,9 +100,14 @@ function tryLoadProjectsHeatmapCache(
     const html = parsed.html ? String(parsed.html) : '';
     if (!username || !html) return null;
 
+    // 缓存由 sync 脚本写盘时已消毒，但读取端位于渲染边界，统一在此二次消毒，
+    // 确保无论缓存来源如何，注入 DOM 前必经白名单过滤（纵深防御）
+    const safeHtml = sanitizeContributionsHtml(html);
+    if (!safeHtml) return null;
+
     return {
       username,
-      html,
+      html: safeHtml,
       meta: {
         pageId: parsed.pageId || pageId,
         generatedAt: parsed.generatedAt || '',

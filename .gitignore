@@ -4,7 +4,9 @@ npm-debug.log*
 
 # 构建输出
 dist/
+dist-node/
 .astro/
+.tsbuildinfo/
 public/assets/
 public/pinyin-match.js
 public/script.js
@@ -56,3 +58,4 @@ tests/fixtures/
 AGENTS.md
 /.claude
 /discord-style-navstation
+REVIEW.md

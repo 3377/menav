@@ -18,6 +18,7 @@ type ConfigLike = {
     github?: GithubConfigLike;
   };
   navigation?: Array<{ id?: unknown }>;
+  pages?: Record<string, unknown>;
   [key: string]: unknown;
 };
 
@@ -183,8 +184,8 @@ function findProjectsPages(config: ConfigLike): ProjectPage[] {
   const nav = Array.isArray(config.navigation) ? config.navigation : [];
   nav.forEach((item) => {
     const pageId = item && item.id ? String(item.id) : '';
-    if (!pageId || !config[pageId]) return;
-    const page = config[pageId];
+    const page = pageId && config.pages ? config.pages[pageId] : config[pageId];
+    if (!pageId || !page) return;
     if (!page || typeof page !== 'object') return;
     const pageRecord = page as PageLike;
     const templateName = pageRecord.template ? String(pageRecord.template) : pageId;
@@ -194,7 +195,10 @@ function findProjectsPages(config: ConfigLike): ProjectPage[] {
   return pages;
 }
 
-async function fetchJsonWithTimeout(url: string, { timeoutMs, headers }: FetchJsonOptions): Promise<unknown> {
+async function fetchJsonWithTimeout(
+  url: string,
+  { timeoutMs, headers }: FetchJsonOptions
+): Promise<unknown> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -206,7 +210,10 @@ async function fetchJsonWithTimeout(url: string, { timeoutMs, headers }: FetchJs
   }
 }
 
-async function loadLanguageColors(settings: ProjectSettings, cacheBaseDir: string): Promise<LanguageColors> {
+async function loadLanguageColors(
+  settings: ProjectSettings,
+  cacheBaseDir: string
+): Promise<LanguageColors> {
   const cachePath = path.join(cacheBaseDir, 'github-colors.json');
 
   try {
@@ -250,7 +257,10 @@ async function fetchRepoMeta(
   };
 
   const apiUrl = `https://api.github.com/repos/${repo.owner}/${repo.repo}`;
-  const rawData = await fetchJsonWithTimeout(apiUrl, { timeoutMs: settings.fetch.timeoutMs, headers });
+  const rawData = await fetchJsonWithTimeout(apiUrl, {
+    timeoutMs: settings.fetch.timeoutMs,
+    headers,
+  });
   const data = rawData && typeof rawData === 'object' ? (rawData as GithubApiRepo) : {};
 
   const language = data && data.language ? String(data.language) : '';

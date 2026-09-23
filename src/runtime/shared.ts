@@ -1,6 +1,9 @@
 import type { MenavConfig } from './types';
 
 const { SELECTORS, qs, byId } = require('./dom/selectors.ts') as typeof import('./dom/selectors');
+const { getRuntimeConfig } = require('./runtime-config.ts') as typeof import('./runtime-config');
+const { sanitizeUrlOrHash } =
+  require('../shared/sanitize-url.ts') as typeof import('../shared/sanitize-url');
 
 function menavExtractDomain(url: unknown): string {
   if (!url) return '';
@@ -24,10 +27,7 @@ function menavExtractDomain(url: unknown): string {
 // URL 安全策略：默认仅允许 http/https（可加 mailto/tel）与相对链接；其他 scheme 降级为 '#'
 function menavGetAllowedUrlSchemes(): string[] {
   try {
-    const cfg: MenavConfig | null =
-      window.MeNav && typeof window.MeNav.getConfig === 'function'
-        ? window.MeNav.getConfig()
-        : null;
+    const cfg: MenavConfig | null = getRuntimeConfig();
     const fromConfig =
       cfg &&
       cfg.data &&
@@ -50,43 +50,11 @@ function menavGetAllowedUrlSchemes(): string[] {
   return ['http', 'https', 'mailto', 'tel'];
 }
 
-function menavIsRelativeUrl(url: unknown): boolean {
-  const s = String(url || '').trim();
-  return (
-    s.startsWith('#') ||
-    s.startsWith('/') ||
-    s.startsWith('./') ||
-    s.startsWith('../') ||
-    s.startsWith('?')
-  );
-}
-
 function menavSanitizeUrl(rawUrl: unknown, contextLabel: string): string {
-  if (rawUrl === undefined || rawUrl === null) return '#';
-  const url = String(rawUrl).trim();
-  if (!url) return '#';
-
-  if (menavIsRelativeUrl(url)) return url;
-
-  // 明确拒绝协议相对 URL（//example.com），避免意外绕过策略
-  if (url.startsWith('//')) {
-    console.warn(`[MeNav][安全] 已拦截不安全 URL（协议相对形式）：${contextLabel || ''}`, url);
-    return '#';
-  }
-
-  try {
-    const parsed = new URL(url);
-    const scheme = String(parsed.protocol || '')
-      .toLowerCase()
-      .replace(/:$/, '');
-    const allowed = menavGetAllowedUrlSchemes();
-    if (allowed.includes(scheme)) return url;
-    console.warn(`[MeNav][安全] 已拦截不安全 URL scheme：${contextLabel || ''}`, url);
-    return '#';
-  } catch (e) {
-    console.warn(`[MeNav][安全] 已拦截无法解析的 URL：${contextLabel || ''}`, url);
-    return '#';
-  }
+  return sanitizeUrlOrHash(rawUrl, {
+    allowedSchemes: menavGetAllowedUrlSchemes(),
+    label: contextLabel,
+  });
 }
 
 // class token 清洗：仅允许字母/数字/下划线/中划线与空格分隔，避免属性/事件注入
@@ -108,7 +76,7 @@ function menavSanitizeClassList(rawClassList: unknown, contextLabel: string): st
   return sanitized;
 }
 
-// 版本号统一来源：优先读取 meta[menav-version]，回退到 menav-config-data.version
+// 版本号统一来源：优先读取 meta[menav-version]，回退到运行时配置注入
 function menavDetectVersion(): string {
   try {
     const meta = qs(SELECTORS.metaVersion);
@@ -119,7 +87,7 @@ function menavDetectVersion(): string {
   }
 
   try {
-    const configData = byId(SELECTORS.configData);
+    const configData = byId(SELECTORS.runtimeConfigData);
     const raw = configData ? String(configData.textContent || '').trim() : '';
     if (!raw) return '1.0.0';
     const parsed = JSON.parse(raw);
