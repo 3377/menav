@@ -4,6 +4,7 @@
 
 title: 我的书签
 subtitle: 从浏览器导入的书签收藏
+template: bookmarks
 categories:
   - name: 根目录书签
     icon: fas fa-star
@@ -36,7 +37,7 @@ categories:
         icon: fas fa-link
         description: ''
       - name: NiuLink - 节点管理
-        url: https://portal.niulinkcloud.cn/lite/node-operation/nodes/all?page=1&amp;size=10&amp;owner=self&amp;sortKey=bind&amp;sortType=desc
+        url: https://portal.niulinkcloud.cn/lite/node-operation/nodes/all?page=1&size=10&owner=self&sortKey=bind&sortType=desc
         icon: fas fa-link
         description: ''
       - name: 辰星影音库
@@ -60,11 +61,11 @@ categories:
         icon: fas fa-link
         description: ''
       - name: 卡号圈 - 电信
-        url: https://kahaoquan.com/forum.php?mod=forumdisplay&amp;fid=10
+        url: https://kahaoquan.com/forum.php?mod=forumdisplay&fid=10
         icon: fas fa-link
         description: ''
       - name: ttainidx的贴吧
-        url: https://tieba.baidu.com/home/main?id=tb.1.45cd0b9a.XA60Ah1A5f8HvThRzTZV5A&amp;fr=userbar
+        url: https://tieba.baidu.com/home/main?id=tb.1.45cd0b9a.XA60Ah1A5f8HvThRzTZV5A&fr=userbar
         icon: fas fa-link
         description: ''
       - name: 手机归属地查询
@@ -91,20 +92,12 @@ categories:
         url: https://www.userscript.zone/
         icon: fas fa-link
         description: ''
-      - name: 布局拼图 &amp; 长图拼接 - 免费在线拼图工具
+      - name: 布局拼图 & 长图拼接 - 免费在线拼图工具
         url: https://img.ops-coffee.com/photo/
         icon: fas fa-link
         description: ''
       - name: SubBoost - Clash 订阅增强服务
         url: https://ryan-ai.de/
-        icon: fas fa-link
-        description: ''
-      - name: '1'
-        url: https://portal.niulinkcloud.cn/lite/node-operation/nodes/all?page=1&amp;size=50&amp;owner=self
-        icon: fas fa-link
-        description: ''
-      - name: 扫码登录大全
-        url: https://sm.linzixuan.work/
         icon: fas fa-link
         description: ''
   - name: 内网链接
@@ -141,7 +134,7 @@ categories:
         icon: fas fa-link
         description: ''
       - name: 内网爱快
-        url: http://10.1.1.1:3579/#/network-setting/lan-wan-set?type=wan&amp;id=1
+        url: http://10.1.1.1:3579/#/network-setting/lan-wan-set?type=wan&id=1
         icon: fas fa-link
         description: ''
       - name: 内网群晖
@@ -197,10 +190,6 @@ categories:
         url: https://www.miaosscib.com/my/panel.php?page=1
         icon: fas fa-link
         description: ''
-      - name: ''
-        url: file:///C:/Users/niech/Desktop/%E9%87%91%E5%B8%81.png
-        icon: fas fa-link
-        description: ''
       - name: 全国计算机技术与软件专业技术资格（水平）考试
         url: http://bm.ruankao.org.cn/sign/in
         icon: fas fa-link
@@ -219,6 +208,14 @@ categories:
         description: ''
       - name: 全国移动电话卡“一证通查”
         url: https://getsimnum.caict.ac.cn/#/
+        icon: fas fa-link
+        description: ''
+      - name: Air724 SMS
+        url: http://jp.ggaa.eu.org:9528/drfyup/drfy
+        icon: fas fa-link
+        description: ''
+      - name: 资源雷达 · Resource Radar
+        url: https://radar.zichuanlan.top/
         icon: fas fa-link
         description: ''
   - name: AI相关
@@ -241,7 +238,7 @@ categories:
             icon: fas fa-link
             description: ''
           - name: 🤯 随便聊聊 · LobeChat
-            url: https://chat.1app.site/chat?session=inbox&amp;topic=O0a9EPD6
+            url: https://chat.1app.site/chat?session=inbox&topic=O0a9EPD6
             icon: fas fa-link
             description: ''
           - name: llama205模型
@@ -381,11 +378,7 @@ categories:
         url: https://www.genspark.ai/agents?id=d798c059-1a49-4927-8a49-ada3b09d669d
         icon: fas fa-link
         description: ''
-      - name: freeapi-公益
-        url: https://freeapi.aiiz.cc/token
-        icon: fas fa-link
-        description: ''
-      - name: 数据库-openwebui | 3377&#039;s Org | Supabase
+      - name: 数据库-openwebui | 3377's Org | Supabase
         url: https://supabase.com/dashboard/project/gwzektrldrpxrckzdbec
         icon: fas fa-link
         description: ''
@@ -446,7 +439,7 @@ categories:
         icon: fas fa-link
         description: ''
       - name: Google AI Studio-API详情
-        url: https://aistudio.google.com/u/5/usage?project=gen-lang-client-0727000128&amp;tab=rate-limit&amp;timeRange=last-28-days
+        url: https://aistudio.google.com/u/5/usage?project=gen-lang-client-0727000128&tab=rate-limit&timeRange=last-28-days
         icon: fab fa-google
         description: ''
       - name: 香蕉皮 AI
@@ -457,13 +450,45 @@ categories:
         url: https://www.anygen.io/home
         icon: fas fa-link
         description: ''
+      - name: Google - NotebookLM
+        url: https://notebooklm.google.com/notebook/62354306-88b8-43de-9987-6eb95046b84c
+        icon: fab fa-google
+        description: ''
+      - name: LD OPEN HUB — 公益站导航
+        url: https://ldoh.105117.xyz/
+        icon: fas fa-link
+        description: ''
       - name: Office Agent
         url: https://stride.microsoft.com/
         icon: fab fa-microsoft
         description: ''
-      - name: Google - NotebookLM
-        url: https://notebooklm.google.com/notebook/62354306-88b8-43de-9987-6eb95046b84c
-        icon: fab fa-google
+      - name: 聊天 | M365 Copilot
+        url: https://m365.cloud.microsoft/chat/?fromcode=cmmyr718qsb&refOrigin=Other&redirfrom=CsrToSSR
+        icon: fas fa-link
+        description: ''
+      - name: 生图提示词库网站
+        url: https://opennana.com/awesome-prompt-gallery
+        icon: fas fa-link
+        description: ''
+      - name: Banana 精选提示词101-150 | 山鲸AI丶一站式知识库
+        url: https://docs.2sj.ai/gemini/prompt/101-150
+        icon: fas fa-link
+        description: ''
+      - name: 环境变量 - 青龙
+        url: http://10.1.1.66:5700/env
+        icon: fas fa-link
+        description: ''
+      - name: NiuLink - 节点管理
+        url: https://portal.niulinkcloud.cn/lite/node-operation/nodes/all?page=1&size=50&owner=self
+        icon: fas fa-link
+        description: ''
+      - name: 零度博客 – 零度解说
+        url: https://www.freedidi.com/
+        icon: fas fa-link
+        description: ''
+      - name: Machines · instabox
+        url: https://dashboard.instabox.sh/dashboard/machines?open=m_agq54foa7bljhnvw56vdfsnc4q
+        icon: fas fa-link
         description: ''
   - name: 工具类
     icon: fas fa-folder
@@ -518,7 +543,7 @@ categories:
         icon: fas fa-link
         description: ''
       - name: 图片模板_综合排序图片在线处理-图怪兽在线PS
-        url: https://818ps.com/search/0-0-47-0-0-null-0_0_0_0-0-0-0.html?route_id=15822600859485&amp;route=1,187_3,&amp;after_route=1_187,3
+        url: https://818ps.com/search/0-0-47-0-0-null-0_0_0_0-0-0-0.html?route_id=15822600859485&route=1,187_3,&after_route=1_187,3
         icon: fas fa-link
         description: ''
       - name: Python教程 - 廖雪峰的官方网站
@@ -711,7 +736,7 @@ categories:
             icon: fas fa-link
             description: ''
           - name: 门户 - 手机版 - Powered by Discuz!
-            url: https://sehuatang.net/portal.php?mod=index&amp;mobile=2
+            url: https://sehuatang.net/portal.php?mod=index&mobile=2
             icon: fas fa-link
             description: ''
           - name: 小雅使用说明
@@ -727,11 +752,15 @@ categories:
             icon: fas fa-link
             description: ''
           - name: 【整理】【ed2k】国产直播探花合集（源码录制无任何水印，带关键词+准确日期，酌情检索下载）【3.7T/4467v/4467配额】 - 综合讨论区 - 98堂[原色花堂] - Powered by Discuz!
-            url: https://sehuatang.net/forum.php?mod=viewthread&amp;tid=2651013&amp;extra=page%3D1%26filter%3Ddigest%26digest%3D1
+            url: https://sehuatang.net/forum.php?mod=viewthread&tid=2651013&extra=page%3D1%26filter%3Ddigest%26digest%3D1
             icon: fas fa-link
             description: ''
           - name: 观影 GYING
             url: https://www.gying.in/
+            icon: fas fa-link
+            description: ''
+          - name: 日本AV免费在线观看 | GetAV
+            url: https://getav.net/zh
             icon: fas fa-link
             description: ''
       - name: 源码类
@@ -786,17 +815,9 @@ categories:
             url: http://www.idcswap.com/index.php/swapidc/index/#%E4%BD%A0%E8%BF%98%E6%B2%A1%E8%AE%BE%E7%BD%AE%E9%BB%98%E8%AE%A4%E7%BD%91%E7%AB%99%2C%E6%97%A0%E6%B3%95%E8%BF%9B%E5%85%A5%E7%AE%A1%E7%90%86%E6%A8%A1%E5%BC%8F
             icon: fas fa-link
             description: ''
-          - name: 💻 编程 | RSSHub-RSS聚合
-            url: https://docs.rsshub.app/routes/programming
-            icon: fas fa-link
-            description: ''
     sites:
       - name: 苏水目收藏的网站（公众号：水母说）
         url: https://mubu.com/doc/7ve0wUstwhl
-        icon: fas fa-link
-        description: ''
-      - name: 看云文档
-        url: http://www.kancloud.cn/user/projects/create
         icon: fas fa-link
         description: ''
       - name: CentOS 6.3中安装与配置SVN的方法
@@ -868,7 +889,7 @@ categories:
         icon: fas fa-link
         description: ''
       - name: 2016通达OA官方原版附破解补丁、通达2016完美破解版 - 『精品软件区』 - 吾爱破解 - LCG - LSG |安卓破解|病毒分析|破解软件|www.52pojie.cn
-        url: http://www.52pojie.cn/forum.php?mod=viewthread&amp;tid=551817&amp;page=1
+        url: http://www.52pojie.cn/forum.php?mod=viewthread&tid=551817&page=1
         icon: fas fa-link
         description: ''
       - name: 爱盘，最新的在线破解工具包
@@ -883,7 +904,7 @@ categories:
         url: http://www.hippter.com/
         icon: fas fa-link
         description: ''
-      - name: 佳句赏析_&quot;人生的长度我们无法测量，我们只能看着时光流逝，在似水流年里，我们也曾迷失，有过彷徨，而时光交错，一切已成过往，我们却无能为力，只能在时光里听着记忆浅唱。&quot; 原作者
+      - name: 佳句赏析_"人生的长度我们无法测量，我们只能看着时光流逝，在似水流年里，我们也曾迷失，有过彷徨，而时光交错，一切已成过往，我们却无能为力，只能在时光里听着记忆浅唱。" 原作者
         url: http://www.juzimi.com/ju/3368499
         icon: fas fa-link
         description: ''
@@ -893,10 +914,6 @@ categories:
         description: ''
       - name: .ba域名注册
         url: https://www.onlydomains.com/domain/frontSearch
-        icon: fas fa-link
-        description: ''
-      - name: 【PHP】非常强大的PHP多平台云主机聚合IDC代理整合平台网站源码 – 分享吧
-        url: http://www.zlei.net/4470.html
         icon: fas fa-link
         description: ''
       - name: chinese lovers making lover outdoor - XVIDEOS.COM
@@ -959,7 +976,7 @@ categories:
         url: https://blog.csdn.net/sfM06sqVW55DFt1/article/details/78779670
         icon: fas fa-link
         description: ''
-      - name: NO视频 – 不负追剧好时光 (￣▽￣)&quot;
+      - name: NO视频 – 不负追剧好时光 (￣▽￣)"
         url: https://www.novipnoad.com/
         icon: fas fa-link
         description: ''
@@ -995,7 +1012,7 @@ categories:
         url: https://renwole.com/tags/zabbix5-2%E4%B8%80%E9%94%AE%E5%AE%89%E8%A3%85%E8%84%9A%E6%9C%AC
         icon: fas fa-link
         description: ''
-      - name: 【Zabbix】Docker方式安装Zabbix 5.2_Let&#039;s Golang的博客-CSDN博客
+      - name: 【Zabbix】Docker方式安装Zabbix 5.2_Let's Golang的博客-CSDN博客
         url: https://blog.csdn.net/weixin_39974140/article/details/109495951
         icon: fas fa-link
         description: ''
@@ -1028,7 +1045,7 @@ categories:
         icon: fas fa-link
         description: ''
       - name: 【自制】桃花坞影音工作室剑网叁MV《参商》_哔哩哔哩_bilibili
-        url: https://www.bilibili.com/video/BV1Ux411T7Gb?spm_id_from=333.337.search-card.all.click&amp;vd_source=091c0e111bfdeb6977f0d9dc302456ad
+        url: https://www.bilibili.com/video/BV1Ux411T7Gb?spm_id_from=333.337.search-card.all.click&vd_source=091c0e111bfdeb6977f0d9dc302456ad
         icon: fas fa-link
         description: ''
       - name: 自动PPT- MindShow，让想法快速展示
@@ -1036,11 +1053,15 @@ categories:
         icon: fas fa-link
         description: ''
       - name: 磁力-20241026可用
-        url: https://skrbtxz.top/search?keyword=%E7%B3%96%E5%BF%83vlog&amp;sos=relevance&amp;sofs=gt5gb&amp;sot=all&amp;soft=all&amp;som=auto&amp;p=1
+        url: https://skrbtxz.top/search?keyword=%E7%B3%96%E5%BF%83vlog&sos=relevance&sofs=gt5gb&sot=all&soft=all&som=auto&p=1
         icon: fas fa-link
         description: ''
       - name: 115网盘资源分享
         url: https://docs.qq.com/sheet/DYUNKVU1RWm9ZVXVm?tab=vr7wif
+        icon: fas fa-link
+        description: ''
+      - name: PanSou 盘搜
+        url: https://ps.252035.xyz/
         icon: fas fa-link
         description: ''
   - name: 免费资源折腾
@@ -1102,6 +1123,18 @@ categories:
             url: http://8.211.151.222:3579/ttainidx
             icon: fas fa-link
             description: ''
+          - name: 春川-xui-146.56.118.188
+            url: http://146.56.118.188:2053/qUB1OTgHQjTX2GuEvw/panel/
+            icon: fas fa-link
+            description: ''
+          - name: 搬瓦工-xui-104.224.153.77
+            url: https://104.224.153.77:2053/ttainidx/panel/inbounds
+            icon: fas fa-link
+            description: ''
+          - name: cc.ggaa.eu.org – 春川xui
+            url: http://cc.ggaa.eu.org:2053/qUB1OTgHQjTX2GuEvw/panel/
+            icon: fas fa-link
+            description: ''
     sites:
       - name: 比较所有顶级域名的价格 | 顶级域名列表
         url: https://zh-hans.tld-list.com/
@@ -1139,7 +1172,7 @@ categories:
         url: https://fofa.info/
         icon: fas fa-link
         description: ''
-      - name: Serv00搭建各种服务 | Saika&#039;s Blog
+      - name: Serv00搭建各种服务 | Saika's Blog
         url: https://saika.us.kg/2024/01/27/serv00_logs/#One-api
         icon: fas fa-link
         description: ''
@@ -1152,7 +1185,7 @@ categories:
         icon: fas fa-link
         description: ''
       - name: 地址API
-        url: https://saddress.dizhi666.com/getExpressAddress?areaType=2&amp;areaName=%E6%B5%99%E6%B1%9F%E7%9C%81-%E6%9D%AD%E5%B7%9E%E5%B8%82&amp;num=5&amp;orderNo&amp;needEmptyPhone=1&amp;fullRoomNum=1&amp;dataType=communityStreet
+        url: https://saddress.dizhi666.com/getExpressAddress?areaType=2&areaName=%E6%B5%99%E6%B1%9F%E7%9C%81-%E6%9D%AD%E5%B7%9E%E5%B8%82&num=5&orderNo&needEmptyPhone=1&fullRoomNum=1&dataType=communityStreet
         icon: fas fa-link
         description: ''
       - name: 汉字转拼音 - 在线中文汉字拼音转换器_汉语文字转拼音
@@ -1164,7 +1197,7 @@ categories:
         icon: fas fa-link
         description: ''
       - name: 生信用卡3
-        url: https://namso-gen.com/?tab=advance&amp;network=random
+        url: https://namso-gen.com/?tab=advance&network=random
         icon: fas fa-link
         description: ''
       - name: 美国信息生成
@@ -1181,10 +1214,6 @@ categories:
         description: ''
       - name: 教育 - Microsoft Azure
         url: https://portal.azure.com/?Microsoft_Azure_Education_correlationId=e322b8c1-95fd-4391-b05b-8a8096924c35#view/Microsoft_Azure_Education/EducationMenuBlade/~/overview
-        icon: fas fa-link
-        description: ''
-      - name: 学生卡生成器
-        url: https://linux.do/t/topic/46755
         icon: fas fa-link
         description: ''
       - name: 学生证生成器 (仅供内部测试使用)
@@ -1243,7 +1272,7 @@ categories:
         url: https://console.neon.tech/app/welcome
         icon: fas fa-link
         description: ''
-      - name: Billing | drfy&#039;s team | Northflank Cloud Platform
+      - name: Billing | drfy's team | Northflank Cloud Platform
         url: https://app.northflank.com/t/drfys-team/billing
         icon: fas fa-link
         description: ''
@@ -1281,14 +1310,14 @@ categories:
         icon: fas fa-link
         description: ''
       - name: 公章专家_公司电子印章图片生成器_印章在线制作大师
-        url: http://seal.ssjjss.com/?chara=%E5%AE%81%E6%B3%A2%E8%81%9A%E5%85%83%E8%B4%A2%E5%AF%8C%E6%8A%95%E8%B5%84%E7%AE%A1%E7%90%86%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8&amp;fonta=%E9%95%BF%E5%9F%8E%E5%A4%A7%E6%A0%87%E5%AE%8B%E4%BD%93&amp;fontsizea=24&amp;fontheighta=155&amp;charspacinga=8&amp;paddinga=3&amp;charb=&amp;number=0&amp;fontb=%E9%95%BF%E5%9F%8E%E5%A4%A7%E6%A0%87%E5%AE%8B%E4%BD%93&amp;fontsizeb=20&amp;fontheightb=155&amp;charspacingb=1&amp;paddingb=113&amp;charc=3302120236750&amp;fontc=%E9%95%BF%E5%9F%8E%E5%A4%A7%E6%A0%87%E5%AE%8B%E4%BD%93&amp;fontsizec=14&amp;fontheightc=100&amp;charspacingc=10&amp;paddingc=3&amp;borderwidth=8&amp;size=160&amp;rotation=0&amp;forecolor=%23E62828&amp;sign=star&amp;signscale=100&amp;forealpha=100&amp;effect=0
+        url: http://seal.ssjjss.com/?chara=%E5%AE%81%E6%B3%A2%E8%81%9A%E5%85%83%E8%B4%A2%E5%AF%8C%E6%8A%95%E8%B5%84%E7%AE%A1%E7%90%86%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8&fonta=%E9%95%BF%E5%9F%8E%E5%A4%A7%E6%A0%87%E5%AE%8B%E4%BD%93&fontsizea=24&fontheighta=155&charspacinga=8&paddinga=3&charb=&number=0&fontb=%E9%95%BF%E5%9F%8E%E5%A4%A7%E6%A0%87%E5%AE%8B%E4%BD%93&fontsizeb=20&fontheightb=155&charspacingb=1&paddingb=113&charc=3302120236750&fontc=%E9%95%BF%E5%9F%8E%E5%A4%A7%E6%A0%87%E5%AE%8B%E4%BD%93&fontsizec=14&fontheightc=100&charspacingc=10&paddingc=3&borderwidth=8&size=160&rotation=0&forecolor=%23E62828&sign=star&signscale=100&forealpha=100&effect=0
         icon: fas fa-link
         description: ''
       - name: 绿盟章
-        url: http://seal.ssjjss.com/?chara=%E5%8C%97%E4%BA%AC%E7%A5%9E%E5%B7%9E%E7%BB%BF%E7%9B%9F%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8&amp;fonta=%E9%95%BF%E5%9F%8E%E5%A4%A7%E6%A0%87%E5%AE%8B%E4%BD%93&amp;fontsizea=24&amp;fontheighta=155&amp;charspacinga=8&amp;paddinga=3&amp;charb=&amp;number=0&amp;fontb=%E9%95%BF%E5%9F%8E%E5%A4%A7%E6%A0%87%E5%AE%8B%E4%BD%93&amp;fontsizeb=20&amp;fontheightb=155&amp;charspacingb=1&amp;paddingb=113&amp;charc=1101080110381&amp;fontc=%E9%95%BF%E5%9F%8E%E5%A4%A7%E6%A0%87%E5%AE%8B%E4%BD%93&amp;fontsizec=14&amp;fontheightc=100&amp;charspacingc=10&amp;paddingc=3&amp;borderwidth=8&amp;size=160&amp;rotation=0&amp;forecolor=%23E62828&amp;sign=star&amp;signscale=100&amp;forealpha=100&amp;effect=0
+        url: http://seal.ssjjss.com/?chara=%E5%8C%97%E4%BA%AC%E7%A5%9E%E5%B7%9E%E7%BB%BF%E7%9B%9F%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8&fonta=%E9%95%BF%E5%9F%8E%E5%A4%A7%E6%A0%87%E5%AE%8B%E4%BD%93&fontsizea=24&fontheighta=155&charspacinga=8&paddinga=3&charb=&number=0&fontb=%E9%95%BF%E5%9F%8E%E5%A4%A7%E6%A0%87%E5%AE%8B%E4%BD%93&fontsizeb=20&fontheightb=155&charspacingb=1&paddingb=113&charc=1101080110381&fontc=%E9%95%BF%E5%9F%8E%E5%A4%A7%E6%A0%87%E5%AE%8B%E4%BD%93&fontsizec=14&fontheightc=100&charspacingc=10&paddingc=3&borderwidth=8&size=160&rotation=0&forecolor=%23E62828&sign=star&signscale=100&forealpha=100&effect=0
         icon: fas fa-link
         description: ''
-      - name: Powerful Workflow Automation Software &amp; Tools - n…
+      - name: Powerful Workflow Automation Software & Tools - n…
         url: https://n8n.io/
         icon: fas fa-link
         description: ''
@@ -1298,10 +1327,6 @@ categories:
         description: ''
       - name: 最佳 BrowserScan 指纹检测工具 - 提高您的在线隐私安全 | BrowserScan
         url: https://www.browserscan.net/zh
-        icon: fas fa-link
-        description: ''
-      - name: Tcoo.cc -自托管推荐
-        url: https://tcoo.cc/en
         icon: fas fa-link
         description: ''
   - name: 各类教程
@@ -1340,10 +1365,10 @@ categories:
             icon: fas fa-link
             description: ''
           - name: (10条消息) VMware ESXI CLI常用命令_R.scorpio的博客-CSDN博客_esxi ssh命令esxcli
-            url: https://blog.csdn.net/qq_38028248/article/details/115527006?spm=1001.2101.3001.6650.1&amp;utm_medium=distribute.pc_relevant.none-task-blog-2%7Edefault%7ECTRLIST%7Edefault-1-115527006-blog-107535396.pc_relevant_multi_platform_whitelistv2&amp;depth_1-utm_source=distribute.pc_relevant.none-task-blog-2%7Edefault%7ECTRLIST%7Edefault-1-115527006-blog-107535396.pc_relevant_multi_platform_whitelistv2&amp;utm_relevant_index=2
+            url: https://blog.csdn.net/qq_38028248/article/details/115527006?spm=1001.2101.3001.6650.1&utm_medium=distribute.pc_relevant.none-task-blog-2%7Edefault%7ECTRLIST%7Edefault-1-115527006-blog-107535396.pc_relevant_multi_platform_whitelistv2&depth_1-utm_source=distribute.pc_relevant.none-task-blog-2%7Edefault%7ECTRLIST%7Edefault-1-115527006-blog-107535396.pc_relevant_multi_platform_whitelistv2&utm_relevant_index=2
             icon: fas fa-link
             description: ''
-          - name: 在ESXi里开启USB直通&amp;Synology群晖用U盘或移动硬盘做存储空间 | 刘馨的私人收藏馆
+          - name: 在ESXi里开启USB直通&Synology群晖用U盘或移动硬盘做存储空间 | 刘馨的私人收藏馆
             url: https://lx-soft.net/archives/242
             icon: fas fa-link
             description: ''
@@ -1468,7 +1493,7 @@ categories:
             icon: fas fa-link
             description: ''
           - name: 神秘的热心网友 - 收集免费实用有趣的东西，做最好的资源导航
-            url: https://imyshare.com/?utm_source=NiceSo&amp;utm_medium=CommunityTopBanner
+            url: https://imyshare.com/?utm_source=NiceSo&utm_medium=CommunityTopBanner
             icon: fas fa-link
             description: ''
           - name: 书栈网 · BookStack_程序员IT互联网开源编程书籍免费阅读，助您【码】力十足！
@@ -1476,7 +1501,7 @@ categories:
             icon: fas fa-link
             description: ''
           - name: Ubuntu 22.04.1 LTS 编译安装 nginx-1.22.1_AloneMou的博客-CSDN博客_ubuntu22.04安装nginx
-            url: https://blog.csdn.net/qq_41322460/article/details/127666325?spm=1001.2101.3001.6650.2&amp;utm_medium=distribute.pc_relevant.none-task-blog-2%7Edefault%7EYuanLiJiHua%7EPosition-2-127666325-blog-83069672.pc_relevant_3mothn_strategy_recovery&amp;depth_1-utm_source=distribute.pc_relevant.none-task-blog-2%7Edefault%7EYuanLiJiHua%7EPosition-2-127666325-blog-83069672.pc_relevant_3mothn_strategy_recovery&amp;utm_relevant_index=3
+            url: https://blog.csdn.net/qq_41322460/article/details/127666325?spm=1001.2101.3001.6650.2&utm_medium=distribute.pc_relevant.none-task-blog-2%7Edefault%7EYuanLiJiHua%7EPosition-2-127666325-blog-83069672.pc_relevant_3mothn_strategy_recovery&depth_1-utm_source=distribute.pc_relevant.none-task-blog-2%7Edefault%7EYuanLiJiHua%7EPosition-2-127666325-blog-83069672.pc_relevant_3mothn_strategy_recovery&utm_relevant_index=3
             icon: fas fa-link
             description: ''
           - name: SSH服务器端/etc/ssh/sshd_conf配置文件详解 - 丢丢vv - 博客园
@@ -1558,7 +1583,7 @@ categories:
             icon: fas fa-link
             description: ''
           - name: VMware vCenter 6.7安装及群集配置介绍（一）_运维_spring cloud 微服务技术开发-CSDN博客
-            url: https://blog.csdn.net/rfidgroup/article/details/102960184?depth_1-utm_source=distribute.pc_relevant.none-task&amp;utm_source=distribute.pc_relevant.none-task
+            url: https://blog.csdn.net/rfidgroup/article/details/102960184?depth_1-utm_source=distribute.pc_relevant.none-task&utm_source=distribute.pc_relevant.none-task
             icon: fas fa-link
             description: ''
           - name: Tomcat 内存与优化篇 - Alan@wu - 博客园
@@ -1573,7 +1598,7 @@ categories:
             url: https://blog.csdn.net/GX_1_11_real/article/details/100085885
             icon: fas fa-link
             description: ''
-          - name: keepalive的配置解析与一个巧妙配置&amp;keepalived安装与爬坑 - 水鬼子 - 博客园
+          - name: keepalive的配置解析与一个巧妙配置&keepalived安装与爬坑 - 水鬼子 - 博客园
             url: https://www.cnblogs.com/shuiguizi/p/11172267.html
             icon: fas fa-link
             description: ''
@@ -1688,7 +1713,7 @@ categories:
             icon: fas fa-link
             description: ''
           - name: 乐维Zabbix技术资料Zabbix交流区MySQL-mycat读写分离
-            url: http://www.lwops.cn/forum.php?mod=viewthread&amp;tid=387
+            url: http://www.lwops.cn/forum.php?mod=viewthread&tid=387
             icon: fas fa-link
             description: ''
           - name: TIDB
@@ -1810,10 +1835,6 @@ categories:
         url: https://www.cnblogs.com/DesignerA/p/11604200.html
         icon: fas fa-link
         description: ''
-      - name: 爬取小说可用验证
-        url: https://blog.csdn.net/xjm850552586/article/details/78585286
-        icon: fas fa-link
-        description: ''
       - name: MySQL配置文件优化 - cervelo - 博客园
         url: https://www.cnblogs.com/qiming0322/p/10137822.html
         icon: fas fa-link
@@ -1907,7 +1928,7 @@ categories:
         icon: fas fa-link
         description: ''
       - name: (1条消息)关于Raid0,Raid1,Raid5,Raid10的总结_网络_weixin_34417635的博客-CSDN博客
-        url: https://blog.csdn.net/weixin_34417635/article/details/85834299?depth_1-utm_source=distribute.pc_relevant_right.none-task&amp;utm_source=distribute.pc_relevant_right.none-task
+        url: https://blog.csdn.net/weixin_34417635/article/details/85834299?depth_1-utm_source=distribute.pc_relevant_right.none-task&utm_source=distribute.pc_relevant_right.none-task
         icon: fas fa-link
         description: ''
       - name: SSH端口转发（本地转发、远程转发、动态转发） - zangfans - 博客园
@@ -1963,11 +1984,11 @@ categories:
         icon: fas fa-link
         description: ''
       - name: (1条消息)防火墙iptables转发规则-增加、删除、查看_运维_lizhigang_bj的博客 QQ:1423253159 Telegram:@A1423253159-CSDN博客
-        url: https://blog.csdn.net/lizhigang_bj/article/details/80495395?utm_medium=distribute.pc_relevant.none-task-blog-BlogCommendFromBaidu-29&amp;depth_1-utm_source=distribute.pc_relevant.none-task-blog-BlogCommendFromBaidu-29
+        url: https://blog.csdn.net/lizhigang_bj/article/details/80495395?utm_medium=distribute.pc_relevant.none-task-blog-BlogCommendFromBaidu-29&depth_1-utm_source=distribute.pc_relevant.none-task-blog-BlogCommendFromBaidu-29
         icon: fas fa-link
         description: ''
       - name: iptables端口转发配置_网络_zorsea的博客-CSDN博客
-        url: https://blog.csdn.net/zorsea/article/details/81437020?utm_medium=distribute.pc_relevant.none-task-blog-BlogCommendFromBaidu-1&amp;depth_1-utm_source=distribute.pc_relevant.none-task-blog-BlogCommendFromBaidu-1
+        url: https://blog.csdn.net/zorsea/article/details/81437020?utm_medium=distribute.pc_relevant.none-task-blog-BlogCommendFromBaidu-1&depth_1-utm_source=distribute.pc_relevant.none-task-blog-BlogCommendFromBaidu-1
         icon: fas fa-link
         description: ''
       - name: (1条消息)记一次给线上服务器添加IPv6支持的步骤_python_IT技术讨论-CSDN博客
@@ -1999,7 +2020,7 @@ categories:
         icon: fas fa-link
         description: ''
       - name: 关于Nginx的一些优化(突破十万并发)。_weixin_33920401的博客-CSDN博客
-        url: https://blog.csdn.net/weixin_33920401/article/details/92932711?utm_medium=distribute.pc_relevant_t0.none-task-blog-BlogCommendFromMachineLearnPai2-1.nonecase&amp;depth_1-utm_source=distribute.pc_relevant_t0.none-task-blog-BlogCommendFromMachineLearnPai2-1.nonecase
+        url: https://blog.csdn.net/weixin_33920401/article/details/92932711?utm_medium=distribute.pc_relevant_t0.none-task-blog-BlogCommendFromMachineLearnPai2-1.nonecase&depth_1-utm_source=distribute.pc_relevant_t0.none-task-blog-BlogCommendFromMachineLearnPai2-1.nonecase
         icon: fas fa-link
         description: ''
       - name: JAVA_OPTS设置_云深海阔专栏-CSDN博客_java_opts jar
@@ -2007,7 +2028,7 @@ categories:
         icon: fas fa-link
         description: ''
       - name: )Git版本控制（完美整理版）_清平の居士馆-CSDN博客_git版本控制
-        url: https://blog.csdn.net/ZZQHELLO2018/article/details/82354900?utm_medium=distribute.pc_relevant_t0.none-task-blog-BlogCommendFromMachineLearnPai2-1.nonecase&amp;depth_1-utm_source=distribute.pc_relevant_t0.none-task-blog-BlogCommendFromMachineLearnPai2-1.nonecase
+        url: https://blog.csdn.net/ZZQHELLO2018/article/details/82354900?utm_medium=distribute.pc_relevant_t0.none-task-blog-BlogCommendFromMachineLearnPai2-1.nonecase&depth_1-utm_source=distribute.pc_relevant_t0.none-task-blog-BlogCommendFromMachineLearnPai2-1.nonecase
         icon: fas fa-link
         description: ''
       - name: '[Ansible实战]-ansible部署rsync全网备份项目 - 那个萝卜在飘 - 博客园'
@@ -2019,7 +2040,7 @@ categories:
         icon: fas fa-link
         description: ''
       - name: 这才是我心中linux最完整、最详细的yum仓库配置教程——强烈推荐
-        url: https://baijiahao.baidu.com/s?id=1661333295536028266&amp;wfr=spider&amp;for=pc
+        url: https://baijiahao.baidu.com/s?id=1661333295536028266&wfr=spider&for=pc
         icon: fas fa-link
         description: ''
       - name: zabbix 分布式zabbix_proxy - linux笔记 - 博客园
@@ -2051,7 +2072,7 @@ categories:
         icon: fas fa-link
         description: ''
       - name: 深入理解Linux系统、恢复误删文件、xfs 类型文件的备份和恢复 小结_weixin_47219725的博客-CSDN博客
-        url: https://blog.csdn.net/weixin_47219725/article/details/106923022?utm_medium=distribute.pc_relevant.none-task-blog-title-4&amp;spm=1001.2101.3001.4242
+        url: https://blog.csdn.net/weixin_47219725/article/details/106923022?utm_medium=distribute.pc_relevant.none-task-blog-title-4&spm=1001.2101.3001.4242
         icon: fas fa-link
         description: ''
       - name: 创建EOIP隧道-RouterOS中级教程14 - 知乎
@@ -2059,7 +2080,7 @@ categories:
         icon: fas fa-link
         description: ''
       - name: 三大主流负载均衡器LVS、Nginx、HAproxy详解_lilygg的博客-CSDN博客_haproxy lvs
-        url: https://blog.csdn.net/lilygg/article/details/89538862?utm_medium=distribute.pc_relevant.none-task-blog-BlogCommendFromMachineLearnPai2-2.control&amp;depth_1-utm_source=distribute.pc_relevant.none-task-blog-BlogCommendFromMachineLearnPai2-2.control
+        url: https://blog.csdn.net/lilygg/article/details/89538862?utm_medium=distribute.pc_relevant.none-task-blog-BlogCommendFromMachineLearnPai2-2.control&depth_1-utm_source=distribute.pc_relevant.none-task-blog-BlogCommendFromMachineLearnPai2-2.control
         icon: fas fa-link
         description: ''
       - name: 随笔：大数据技术相关组件，概念，导图_change 阿光的博客-CSDN博客
@@ -2067,7 +2088,7 @@ categories:
         icon: fas fa-link
         description: ''
       - name: 文档预览
-        url: https://www.aliyun.com/acts/best-practice/preview?spm=5176.10695662.J_8058803260.617.711766f4srMu8K&amp;id=353649
+        url: https://www.aliyun.com/acts/best-practice/preview?spm=5176.10695662.J_8058803260.617.711766f4srMu8K&id=353649
         icon: fas fa-link
         description: ''
       - name: 什么是trunk端口？_chenglanche9990的博客-CSDN博客_trunk口
@@ -2147,7 +2168,7 @@ categories:
         url: https://blog.csdn.net/autoliuweijie/article/details/80283689
         icon: fas fa-link
         description: ''
-      - name: 用SoftEther + L2TP 建立虚拟局域网 | Anderson&#039;s blog
+      - name: 用SoftEther + L2TP 建立虚拟局域网 | Anderson's blog
         url: https://andersonfeng.github.io/2020/05/03/SoftEtherVPN-L2TP-Local-Network/
         icon: fab fa-github
         description: ''
@@ -2192,19 +2213,15 @@ categories:
         url: https://edanding.yuque.com/iivcg1/chklpm
         icon: fas fa-link
         description: ''
-      - name: 时间&amp;安全精细化管理平台
+      - name: 时间&安全精细化管理平台
         url: http://kq.yang800.com/iclock/imanager
         icon: fas fa-link
         description: ''
       - name: 单点登录平台Casdoor搭建与使用，集成gitlab同步创建删除账号 - 运维笔记（ywbj.cc）
-        url: https://www.ywbj.cc/?p=1428&amp;#%E4%BA%8C%EF%BC%8CCasdoor%E6%90%AD%E5%BB%BA
+        url: https://www.ywbj.cc/?p=1428&#%E4%BA%8C%EF%BC%8CCasdoor%E6%90%AD%E5%BB%BA
         icon: fas fa-link
         description: ''
       - name: JumpServer 开源堡垒机
         url: https://jump.yang800.com/core/auth/login/
-        icon: fas fa-link
-        description: ''
-      - name: LD OPEN HUB — 公益站导航
-        url: https://ldoh.105117.xyz/
         icon: fas fa-link
         description: ''
